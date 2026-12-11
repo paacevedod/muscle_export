@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane prefHeight="620.0" prefWidth="1050.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.muscleexport.controller.MuscleController">
+
+    <top>
+        <HBox alignment="CENTER">
+            <padding>
+                <Insets bottom="12" top="12" />
+            </padding>
+            <Label styleClass="titulo-principal" text="Sistema de Gestión Muscle Export" />
+        </HBox>
+    </top>
+
+    <center>
+        <VBox spacing="12.0">
+            <padding>
+                <Insets bottom="10" left="20" right="20" top="10" />
+            </padding>
+
+            <HBox alignment="CENTER_LEFT" spacing="10">
+                <Label text="Buscar (Código o Cliente):" />
+                <TextField fx:id="textFieldBuscarCodigo" onKeyReleased="#filtrarEnTiempoReal" promptText="Ej: CAR101, CLI01 o GymFit..." HBox.hgrow="ALWAYS" />
+
+                <Label text="Tipo:" />
+                <ComboBox fx:id="comboBoxFiltroTipo" onAction="#filtrarPorTipo" prefWidth="130" />
+
+                <Button onAction="#listarTodasMaquinas" styleClass="boton-secundario" text="Listar todos" />
+            </HBox>
+
+            <HBox alignment="CENTER_LEFT" spacing="10">
+                <Button onAction="#abrirRegistrarMaquina" text="+ Registrar Máquina" />
+                <Button onAction="#abrirEditarMaquina" text="Editar Seleccionada" />
+                <Button onAction="#eliminarMaquina" styleClass="boton-eliminar" text="Eliminar Seleccionada" />
+            </HBox>
+
+            <TableView fx:id="tableViewMaquinas" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="tableColumnCodigo" prefWidth="80" text="Código" />
+                    <TableColumn fx:id="tableColumnModelo" prefWidth="140" text="Modelo" />
+                    <TableColumn fx:id="tableColumnPrecioBase" prefWidth="95" text="Precio Base" />
+                    <TableColumn fx:id="tableColumnFechaEnvio" prefWidth="105" text="Fecha Envío" />
+                    <TableColumn fx:id="tableColumnEstado" prefWidth="95" text="Estado" />
+                    <TableColumn fx:id="tableColumnTipo" prefWidth="85" text="Tipo" />
+                    <TableColumn fx:id="tableColumnCliente" prefWidth="150" text="Cliente" />
+                    <TableColumn fx:id="tableColumnImpuesto" prefWidth="90" text="Impuesto" />
+                    <TableColumn fx:id="tableColumnCostoTotal" prefWidth="100" text="Costo Total" />
+                </columns>
+            </TableView>
+        </VBox>
+    </center>
+
+    <bottom>
+        <HBox alignment="CENTER_LEFT" spacing="20">
+            <padding>
+                <Insets bottom="12" left="20" right="20" top="10" />
+            </padding>
+            <Label fx:id="labelMensaje" text="Sistema preparado" />
+            <Region HBox.hgrow="ALWAYS" />
+            <Label text="Total de máquinas:" />
+            <Label fx:id="labelCantidadMaquinas" text="0" />
+        </HBox>
+    </bottom>
+
+</BorderPane>

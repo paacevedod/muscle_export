@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<ScrollPane fitToWidth="true" prefHeight="620.0" prefWidth="460.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.muscleexport.controller.FormularioMaquinaController">
+    <content>
+        <VBox spacing="7.0">
+            <padding>
+                <Insets bottom="15" left="20" right="20" top="15" />
+            </padding>
+
+            <Label fx:id="labelTituloFormulario" styleClass="subtitulo" text="Registrar Nueva Máquina" />
+
+            <Label text="Código (Ej: CAR101)" />
+            <TextField fx:id="textFieldCodigo" />
+
+            <Label text="Modelo" />
+            <TextField fx:id="textFieldModelo" />
+
+            <Label text="Precio Base (500 - 10000)" />
+            <TextField fx:id="textFieldPrecioBase" />
+
+            <Label text="Fecha de Envío" />
+            <DatePicker fx:id="datePickerFechaEnvio" maxWidth="Infinity" />
+
+            <Label text="Estado" />
+            <ComboBox fx:id="comboBoxEstado" maxWidth="Infinity" />
+
+            <Label text="Cliente" />
+            <HBox spacing="6.0">
+                <ComboBox fx:id="comboBoxCliente" maxWidth="Infinity" promptText="Seleccione cliente" HBox.hgrow="ALWAYS" />
+                <Button onAction="#toggleNuevoCliente" styleClass="boton-secundario" text="+ Nuevo" />
+            </HBox>
+
+            <VBox fx:id="vboxNuevoCliente" spacing="5.0" styleClass="panel-cliente-nuevo">
+                <Label style="-fx-font-weight: bold;" text="Registrar Nuevo Cliente" />
+                <TextField fx:id="textFieldNuevoCodCliente" promptText="Código (Ej: CLI04)" />
+                <TextField fx:id="textFieldNuevoNombreEmpresa" promptText="Nombre Empresa" />
+                <TextField fx:id="textFieldNuevoPais" promptText="País" />
+                <Button onAction="#guardarClienteRapido" text="Guardar Cliente" />
+            </VBox>
+
+            <Label text="Tipo de Máquina" />
+            <ComboBox fx:id="comboBoxTipo" maxWidth="Infinity" onAction="#seleccionarTipo" promptText="Seleccione tipo" />
+
+            <Separator />
+
+            <VBox fx:id="vboxCardio" spacing="5.0">
+                <Label text="Velocidad Máxima (10 - 30 km/h)" />
+                <TextField fx:id="textFieldVelocidad" />
+
+                <Label text="Tipo de Pantalla" />
+                <ComboBox fx:id="comboBoxPantalla" maxWidth="Infinity" />
+            </VBox>
+
+            <Separator />
+
+            <VBox fx:id="vboxFuerza" spacing="5.0">
+                <Label text="Peso Carga Máx (50 - 300 kg)" />
+                <TextField fx:id="textFieldPesoCarga" />
+
+                <Label text="Zona Muscular" />
+                <ComboBox fx:id="comboBoxZonaMuscular" maxWidth="Infinity" />
+            </VBox>
+
+            <Separator />
+
+            <Label fx:id="labelMensajeForm" styleClass="mensaje-error" text="" wrapText="true" />
+
+            <HBox alignment="CENTER" spacing="10">
+                <Button maxWidth="Infinity" onAction="#guardarMaquina" text="Guardar" HBox.hgrow="ALWAYS" />
+                <Button maxWidth="Infinity" onAction="#cancelar" styleClass="boton-secundario" text="Cancelar" HBox.hgrow="ALWAYS" />
+            </HBox>
+        </VBox>
+    </content>
+</ScrollPane>
